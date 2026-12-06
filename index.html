@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="VIVID Browser — minimal monochrome browser experience.">
+  <title>VIVID Browser</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeButton" aria-label="На главную">
+        <span class="brand-mark">V</span><span>VIVID</span><span class="brand-light">BROWSER</span>
+      </button>
+      <div class="top-actions">
+        <span class="private-indicator" id="privateIndicator" hidden>PRIVATE</span>
+        <button class="icon-button" id="bookmarksButton" title="Закладки" aria-label="Закладки">☆</button>
+        <button class="icon-button" id="historyButton" title="История" aria-label="История">◷</button>
+        <button class="icon-button" id="tabsButton" title="Вкладки" aria-label="Вкладки"><span id="tabCount">1</span></button>
+        <button class="avatar" id="menuButton" aria-label="Меню">•••</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="browser-bar">
+        <div class="nav-controls">
+          <button class="icon-button" id="backButton" aria-label="Назад" title="Назад">←</button>
+          <button class="icon-button" id="forwardButton" aria-label="Вперёд" title="Вперёд">→</button>
+          <button class="icon-button" id="reloadButton" aria-label="Обновить" title="Обновить">↻</button>
+        </div>
+        <form class="address-form" id="addressForm">
+          <span class="lock">⌕</span>
+          <input id="addressInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Поиск или введите адрес сайта">
+          <button class="clear-address" id="clearAddress" type="button" aria-label="Очистить">×</button>
+        </form>
+        <button class="go-button" id="goButton" aria-label="Перейти">↵</button>
+      </section>
+
+      <div class="progress-track"><div id="progressBar"></div></div>
+
+      <section class="viewport" id="viewport">
+        <section class="home-screen" id="homeScreen">
+          <div class="hero">
+            <div class="hero-kicker"><span class="live-dot"></span> YOUR SPACE ON THE WEB</div>
+            <h1>Explore<br><span>without limits.</span></h1>
+            <p>A quieter, cleaner way to browse.</p>
+            <form class="hero-search" id="heroForm">
+              <span>⌕</span>
+              <input id="heroInput" placeholder="Что хотите найти?" autocomplete="off">
+              <button type="submit">→</button>
+            </form>
+          </div>
+          <div class="section-heading"><span>QUICK ACCESS</span><button id="editShortcuts">EDIT</button></div>
+          <div class="shortcuts" id="shortcuts">
+            <button class="shortcut" data-url="https://www.google.com"><span class="shortcut-icon google">G</span><span>Google</span></button>
+            <button class="shortcut" data-url="https://www.youtube.com"><span class="shortcut-icon youtube">▶</span><span>YouTube</span></button>
+            <button class="shortcut" data-url="https://www.wikipedia.org"><span class="shortcut-icon wiki">W</span><span>Wikipedia</span></button>
+            <button class="shortcut" data-url="https://www.github.com"><span class="shortcut-icon github">⌘</span><span>GitHub</span></button>
+          </div>
+          <div class="home-bottom">
+            <div><span class="mini-label">DESIGNED BY</span><strong>VIVID TECHNOLOGIES</strong></div>
+            <span class="version">BROWSER / 01</span>
+          </div>
+        </section>
+
+        <section class="web-view" id="webView" hidden>
+          <div class="web-placeholder" id="webPlaceholder">
+            <div class="placeholder-icon">↗</div>
+            <div class="placeholder-label">OPENING WEBSITE</div>
+            <h2 id="destinationTitle">Website</h2>
+            <p id="destinationText">Some websites prevent being displayed inside another app. You can open this page in a new browser tab.</p>
+            <button class="primary-button" id="openExternal">Open website ↗</button>
+            <button class="text-button" id="backHome">Back to home</button>
+          </div>
+          <iframe id="siteFrame" title="Веб-страница" referrerpolicy="no-referrer-when-downgrade" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" hidden></iframe>
+          <div class="frame-note" id="frameNote">Если сайт не отображается, откройте его отдельно ↗</div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span><i></i> VIVID ENGINE</span><span id="statusText">READY</span>
+    </footer>
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-head"><div><span class="sheet-kicker" id="sheetKicker">LIBRARY</span><h2 id="sheetTitle">Bookmarks</h2></div><button class="close-button" id="closeSheet">×</button></div>
+      <div class="sheet-content" id="sheetContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
