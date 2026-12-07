@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="29" fill="#090909"/><path d="M25 29h18l21 54 21-54h18L72 101H56z" fill="#fff"/><path d="M52 29h18L49 83H31z" fill="#777"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1=".08" y1="0" x2=".92" y2="1"><stop stop-color="#343434"/><stop offset=".28" stop-color="#101010"/><stop offset="1" stop-color="#020202"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#eee"/><stop offset="1" stop-color="#858585"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect x="5" y="5" width="502" height="502" rx="112" fill="url(#bg)" stroke="#aaa" stroke-opacity=".55" stroke-width="3"/>
+<path d="M22 135Q20 18 143 14H365Q150 48 72 225Q20 337 22 135Z" fill="url(#shine)" opacity=".55"/>
+<circle cx="256" cy="256" r="178" fill="#fff" opacity=".13" filter="url(#shadow)"/>
+<g fill="none" stroke="url(#glass)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="256" cy="256" r="165"/>
+ <path d="M91 256H421M256 91C190 142 190 370 256 421M256 91C322 142 322 370 256 421M120 166Q256 230 392 166M120 346Q256 282 392 346"/>
+</g>
+<path d="M112 144Q164 70 255 91" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+</svg>

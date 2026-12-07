@@ -7,9 +7,9 @@
   const current = () => tabs[active];
   const cleanUrl = raw => {
     let q=raw.trim(); if(!q)return '';
-    if(/\s/.test(q)||(!q.includes('.')&&!q.startsWith('http')))return 'https://www.google.com/search?q='+encodeURIComponent(q);
+    if(/\s/.test(q)||(!q.includes('.')&&!q.startsWith('http')))return 'https://duckduckgo.com/?q='+encodeURIComponent(q);
     if(!/^https?:\/\//i.test(q))q='https://'+q;
-    try{const u=new URL(q);return u.href}catch{return 'https://www.google.com/search?q='+encodeURIComponent(raw)}
+    try{const u=new URL(q);return u.href}catch{return 'https://duckduckgo.com/?q='+encodeURIComponent(raw)}
   };
   const host = url => {try{return new URL(url).hostname.replace(/^www\./,'')}catch{return url}};
   function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2200)}
@@ -20,7 +20,7 @@
     const t=current();t.url=url;t.title=host(url);
     if(record){t.history=t.history.slice(0,t.index+1);t.history.push(url);t.index=t.history.length-1}
     $('addressInput').value=url;$('homeScreen').hidden=true;$('webView').hidden=false;$('webPlaceholder').hidden=false;$('siteFrame').hidden=true;
-    $('destinationTitle').textContent=host(url);$('destinationText').textContent='Некоторые сайты запрещают встраивание в другие приложения. Если страница не загрузится, откройте её отдельно.';
+    $('destinationTitle').textContent=host(url);$('destinationText').textContent='Эта веб-версия не является самостоятельным браузерным движком. Некоторые сайты запрещают встраивание — откройте их отдельно.';
     $('progressBar').style.width='25%';setStatus('LOADING');
     $('siteFrame').src=url;
     $('siteFrame').onload=()=>{$('progressBar').style.width='100%';setTimeout(()=>$('progressBar').style.width='0',700);setStatus('CONNECTED');$('webPlaceholder').hidden=true;$('siteFrame').hidden=false};
@@ -42,6 +42,9 @@
   function tabsSheet(){
     const html=tabs.map((t,i)=>`<div class="item-row"><div class="item-main"><strong>${escapeHtml(t.title)}</strong><small>${escapeHtml(t.url||'New tab')}</small></div><button class="item-action" data-tab="${i}">SWITCH</button><button class="item-action" data-close-tab="${i}">×</button></div>`).join('');
     openSheet('Tabs','WORKSPACE',html+`<button class="primary-button" id="newTabFromSheet" style="margin-top:18px">＋ New tab</button>`);
+  }
+  function privacySheet(){
+    openSheet('Privacy centre','TRANSPARENCY & CONTROL',`<div class="privacy-card"><span class="privacy-state">● LOCAL-FIRST</span><h3>What VIVID stores</h3><p>Bookmarks and browsing history are stored in this browser on this device. VIVID does not create an account, send analytics, or operate a browsing-history server.</p></div><div class="privacy-card"><h3>What private mode does</h3><p>New visits are not added to VIVID history and temporary tabs disappear when this page is closed. This PWA cannot guarantee deletion of website cookies, cache, downloads, or data stored by websites.</p></div><div class="privacy-card"><h3>What websites can still see</h3><p>Websites you open can receive your IP address and any information you submit. Search queries are sent directly to DuckDuckGo. VIVID does not proxy or anonymize network traffic.</p></div><div class="privacy-card"><h3>Current protection</h3><p>VIVID sends no referrer header when opening embedded pages and loads no third-party analytics or remote fonts. This is not a substitute for a hardened native browser engine.</p></div><button class="primary-button" id="privacyClear">Clear VIVID local data</button>`);
   }
   function menuSheet(){
     openSheet('Control centre','VIVID SETTINGS',`<div class="menu-grid">
@@ -74,10 +77,13 @@
     if(b.dataset.tab!==undefined)switchTab(+b.dataset.tab);
     if(b.dataset.closeTab!==undefined){const i=+b.dataset.closeTab;if(tabs.length===1){tabs[0]={url:'',title:'New tab',history:[],index:-1};switchTab(0)}else{tabs.splice(i,1);if(active>=tabs.length)active=tabs.length-1;switchTab(active)}}
     if(b.id==='newTabFromSheet')newTab();
+    if(b.id==='privacyClear'){localStorage.removeItem(STORE.history);localStorage.removeItem(STORE.bookmarks);closeSheet();toast('Локальные данные VIVID удалены')}
     if(b.id==='togglePrivate'){privateMode=!privateMode;$('privateIndicator').hidden=!privateMode;closeSheet();toast(privateMode?'Private mode enabled':'Private mode disabled')}
     if(b.id==='addBookmark'){addBookmark();closeSheet()}
     if(b.id==='newTab')newTab();
     if(b.id==='clearHistory'){localStorage.removeItem(STORE.history);closeSheet();toast('История очищена')}
+    if(b.id==='privacyCentre'){privacySheet()}
+    if(b.id==='clearAllData'){localStorage.removeItem(STORE.history);localStorage.removeItem(STORE.bookmarks);closeSheet();toast('Локальные данные VIVID удалены')}
     if(b.id==='installApp'){closeSheet();if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else toast('В Safari: Поделиться → На экран «Домой»')}
     if(b.id==='aboutApp'){closeSheet();toast('VIVID Browser 0.1 · VIVID Technologies')}
   });
